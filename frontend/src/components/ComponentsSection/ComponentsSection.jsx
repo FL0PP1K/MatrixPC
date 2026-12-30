@@ -2,12 +2,12 @@ import { Link } from "react-router-dom";
 import "./ComponentsSection.css";
 
 const categories = [
-  { id: "gpu", name: "ВІДЕОКАРТИ", image: "/image/GPU.png" },
-  { id: "cpu", name: "ПРОЦЕСОРИ", image: "/image/Processor 1 1.png" },
-  { id: "motherboard", name: "МАТЕРИНСЬКІ ПЛАТИ", image: "/image/Mat' 1.png" },
+  { id: "graphics-cards", name: "ВІДЕОКАРТИ", image: "/image/GPU.png" },
+  { id: "processors", name: "ПРОЦЕСОРИ", image: "/image/Processor 1 1.png" },
+  { id: "motherboards", name: "МАТЕРИНСЬКІ ПЛАТИ", image: "/image/Mat' 1.png" },
   { id: "ssd", name: "SSD НАКОПИЧУВАЧІ", image: "/image/SSD.png" },
   { id: "ram", name: "ОПЕРАТИВНА ПАМ'ЯТЬ", image: "/image/RAM 1.png" },
-  { id: "psu", name: "БЛОКИ ЖИВЛЕННЯ", image: "/image/BlockPit.png" },
+  { id: "power-supplies", name: "БЛОКИ ЖИВЛЕННЯ", image: "/image/BlockPit.png" },
 ];
 
 export default function ComponentsSection() {
