@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+# Environment variables
+.env
+.env.*
+!.env.example
+# Build and tests
+dist/
+coverage/
+TestResults/
+# IDE
+.vs/
+.vscode/
+.idea/
+# Logs
+*.log
+npm-debug.log*
+# OS
+.DS_Store
+Thumbs.db
+/src/generated/prisma

@@ -1,0 +1,63 @@
+name: MATRIXPC React Build and Deploy
+
+on:
+  push:
+    branches:
+      - frontend/React
+      - feature/catalog-auth
+  pull_request:
+    branches:
+      - frontend/React
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build React application
+        run: npm run build
+
+      - name: Upload production build
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/frontend/React'
+    needs: build
+    runs-on: [self-hosted, Linux, X64]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download production build
+        uses: actions/download-artifact@v8
+        with:
+          name: frontend-dist
+          path: dist
+
+      - name: Verify production build
+        run: test -s dist/index.html
+
+      - name: Deploy to Nginx
+        run: rsync -rlv --delete --no-perms --no-owner --no-group dist/ /var/www/matrixpc/
