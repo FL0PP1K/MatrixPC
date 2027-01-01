@@ -18,7 +18,24 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('mpc-theme') || 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('mpc-theme', theme);
+    } catch {}
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
   const [activeSection, setActiveSection] = useState(
     window.location.pathname === '/'
       ? window.location.hash || '#home'
@@ -138,7 +155,24 @@ export default function Header() {
 
         {/* Кнопки та дії */}
         <div className="header-actions">
-
+          <button
+            type="button"
+            className="header-icon-btn"
+            aria-label={theme === 'dark' ? 'Увімкнути світлу тему' : 'Увімкнути темну тему'}
+            title={theme === 'dark' ? 'Світла тема' : 'Темна тема'}
+            onClick={toggleTheme}
+          >
+            {theme === 'dark' ? (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+              </svg>
+            )}
+          </button>
           {/* Пошук */}
           <button
             type="button"
